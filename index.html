@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Gaming Shop</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: #e5e7eb;
+    }
+
+    header {
+      position: relative;
+      background: #020617;
+      padding: 40px 15px 60px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+      overflow: hidden;
+    }
+
+    /* Image Hero */
+    .hero-img {
+      max-width: 420px;
+      width: 90%;
+      margin: 25px auto 0;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(56,189,248,.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.3rem;
+      color: #38bdf8;
+    }
+
+    header p {
+      margin: 10px 0 20px;
+      color: #94a3b8;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section h2 {
+      margin-bottom: 25px;
+      color: #22d3ee;
+      font-size: 1.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.4);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 25px 60px rgba(56,189,248,.35);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .price {
+      font-weight: bold;
+      margin: 10px 0;
+      color: #22c55e;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, #38bdf8, #22d3ee);
+      color: #020617;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(56,189,248,.6);
+    }
+
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
+      margin-top: 60px;
+      font-size: .9rem;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      padding: 15px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      z-index: 10;
+    }
+
+    /* Bouton musique */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #38bdf8;
+      color: #020617;
+      padding: 12px 16px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Musique de fond -->
+<audio id="bgMusic" loop autoplay>
+  <source src="timarinde.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">🎵 Music</div>
+
+<header>
+  <h1>🎮 My Gaming Shop</h1>
+  <p>Free Fire • Roblox • MLBB • PES • Games Free</p>
+
+  <nav>
+    <a href="#ff">Free Fire</a>
+    <a href="#roblox">Roblox</a>
+    <a href="#mlbb">MLBB</a>
+    <a href="#pes">PES</a>
+    <a href="#free">Games Free</a>
+  </nav>
+
+  <!-- Image Hero -->
+  <img src="hero.jpg" alt="Gaming Hero" class="hero-img">
+</header>
+
+<footer>
+  © 2025 My Gaming Shop – Tous droits réservés
+</footer>
+
+<a class="whatsapp" href="https://wa.me/212600000000">💬 WhatsApp</a>
+
+<script>
+  const music = document.getElementById('bgMusic');
+  let playing = true;
+
+  window.addEventListener('load', () => { music.play().catch(()=>{}); });
+
+  function toggleMusic() {
+    if (!playing) {
+      music.play();
+      playing = true;
+    } else {
+      music.pause();
+      playing = false;
+    }
+  }
+</script>
+
+</body>
+</html>
